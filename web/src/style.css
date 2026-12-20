@@ -860,6 +860,32 @@ a {
 .records {
   border-top:1px solid var(--ink)
 }
+.record-pagination {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding:11px 0;
+  color:var(--muted);
+  font:9px var(--mono)
+}
+.record-pagination>div {
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+.record-pagination button {
+  border:1px solid var(--line);
+  background:transparent;
+  padding:6px 9px;
+  font-size:9px;
+  cursor:pointer
+}
+.record-pagination button:disabled {
+  opacity:.45;
+  cursor:default
+}
 .record {
   display:grid;
   grid-template-columns:.8fr 1fr 1.1fr 1fr 1fr .9fr 1fr;
