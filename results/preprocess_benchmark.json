@@ -1,0 +1,35 @@
+{
+  "status": "measured Kaggle preprocessing benchmark",
+  "gpu": "Tesla T4",
+  "visible_gpus": 2,
+  "batch_size": 8,
+  "image_shape_hwc": [
+    512,
+    512,
+    3
+  ],
+  "input_bytes": 6291456,
+  "precision": "float32 normalized output",
+  "warmup_runs": 5,
+  "repeats": 25,
+  "custom_cuda_max_abs_error": 5.960464477539063e-08,
+  "measurements": {
+    "cpu_numpy": {
+      "median_ms": 5.059840000058102,
+      "p90_ms": 5.350494200001776,
+      "images_per_second": 1581.0776625165163
+    },
+    "pytorch_gpu_including_h2d": {
+      "median_ms": 1.7843680000169115,
+      "p90_ms": 1.841863799972998,
+      "images_per_second": 4483.380109988
+    },
+    "custom_cuda_including_h2d": {
+      "median_ms": 1.341814999932467,
+      "p90_ms": 1.3764862000698486,
+      "images_per_second": 5962.0737586
+    }
+  },
+  "method": "Same uint8 NHWC batch. Each GPU path transfers input host-to-device and synchronizes before timer stop; output remains on device, so device-to-host transfer is excluded. CPU path performs float32 conversion, NCHW layout conversion, and normalization.",
+  "interpretation": "Custom kernel measured lower latency than PyTorch GPU for this preprocessing-only configuration. This is not an end-to-end inference speedup claim."
+}

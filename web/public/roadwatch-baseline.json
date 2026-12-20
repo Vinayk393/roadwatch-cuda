@@ -1,0 +1,41 @@
+{
+  "project": "RoadWatch CUDA",
+  "generated_at": "2026-12-20",
+  "dataset": "RDD2022 Kaggle YOLO export",
+  "illustrative": false,
+  "summary_only": true,
+  "summary": {
+    "images_processed": 180,
+    "detections": 205,
+    "model": "Faster R-CNN ResNet50 FPN v2; 1 epoch fine-tune",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "epochs": 1,
+    "confidence_threshold": 0.45,
+    "train_images": 840,
+    "validation_images": 180,
+    "test_images": 180,
+    "training_steps": 420,
+    "mean_training_loss": 0.29609,
+    "training_seconds": 374.8
+  },
+  "metrics": {
+    "name": "micro precision/recall at IoU 0.50",
+    "iou_threshold": 0.5,
+    "confidence_threshold": 0.45,
+    "images": 180,
+    "true_positives": 47,
+    "false_positives": 158,
+    "false_negatives": 201,
+    "precision": 0.22926829268292684,
+    "recall": 0.18951612903225806
+  },
+  "custom_cuda_kernel_check": {
+    "executed_on": "Tesla T4",
+    "visible_t4_count": 2,
+    "max_absolute_error": 5.960464477539063e-08,
+    "passed": true,
+    "speed_benchmark_available": false
+  },
+  "items": []
+}
