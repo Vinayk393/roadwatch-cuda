@@ -12,6 +12,7 @@ assert abs(metrics["precision"] - metrics["true_positives"] / 205) < 1e-12
 assert abs(metrics["recall"] - metrics["true_positives"] / (metrics["true_positives"] + metrics["false_negatives"])) < 1e-12
 assert json.loads((root / "web/public/roadwatch-baseline.json").read_text()) == report
 benchmark = json.loads((root / "results/preprocess_benchmark.json").read_text())
+assert json.loads((root / "web/public/preprocess_benchmark.json").read_text()) == benchmark
 assert benchmark["batch_size"] == 8
 assert benchmark["image_shape_hwc"] == [512, 512, 3]
 assert benchmark["warmup_runs"] == 5 and benchmark["repeats"] == 25
