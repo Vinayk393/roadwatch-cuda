@@ -48,6 +48,10 @@ Use [`notebooks/roadwatch_cuda_rdd2022.ipynb`](notebooks/roadwatch_cuda_rdd2022.
 
 The report bundle contains the full JSON, benchmark JSON, metadata, and example JPGs. The checkpoint is saved separately. Keep model weights, the full dataset, credentials, and private footage out of Git.
 
+## Local artifact checks
+
+Reusable report consistency checks live in [`src/roadwatch/artifacts.py`](src/roadwatch/artifacts.py), outside the notebook. Run `python3 tests/validate_report.py` to check baseline arithmetic, validation-selected report metrics, training history, hosted image paths and attribution, and benchmark copies. The Kaggle training and GPU measurement workflow remains in the notebook so it can run against Kaggle's attached dataset and GPU runtime.
+
 ## Dashboard
 
 Requires Node.js 20 or newer and npm:
