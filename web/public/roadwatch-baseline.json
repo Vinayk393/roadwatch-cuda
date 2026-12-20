@@ -35,7 +35,9 @@
     "visible_t4_count": 2,
     "max_absolute_error": 5.960464477539063e-08,
     "passed": true,
-    "speed_benchmark_available": false
+    "speed_benchmark_available": true,
+    "speed_benchmark_report": "preprocess_benchmark.json",
+    "speed_benchmark_scope": "preprocessing only; not end-to-end detector latency"
   },
   "items": []
 }

@@ -1,11 +1,11 @@
-# RoadWatch report dashboard
+# RoadWatch report viewer
 
-Static React/Vite viewer for the Kaggle baseline and future exported run reports. It loads `public/roadwatch-baseline.json` on startup. The checked-in file is summary-only and contains no individual detection rows. Use **Load report JSON** for a full export with `items`; annotated assets must be hosted/available separately if the report references them.
+Static React/Vite case study and JSON report viewer. The bundled report is summary-only: it shows the recorded baseline metrics and no invented detection rows. Upload a Kaggle report with an `items` array to show per-image records. This browser app does not run model inference or CUDA.
 
-```sh
+```bash
 npm install
 npm run dev
 npm run build
 ```
 
-The browser performs no model inference. Vercel hosts static files only; CUDA execution stays in Kaggle.
+The app is deployed at [roadwatch-cuda.vercel.app](https://roadwatch-cuda.vercel.app/). Vercel hosts static files; model training and CUDA benchmarking run separately in Kaggle. Severity is a review-priority heuristic, and location is shown only when an uploaded report provides it.
