@@ -761,6 +761,29 @@ a {
 .queue-head input:focus {
   border-color:var(--orange)
 }
+.record-filters {
+  display:flex;
+  align-items:end;
+  gap:8px
+}
+.record-filters label {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font:8px var(--mono);
+  color:var(--muted)
+}
+.record-filters select {
+  min-width:105px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  padding:7px;
+  font:9px 'DM Sans',sans-serif
+}
+.record-filters input {
+  width:175px
+}
 .records {
   border-top:1px solid var(--ink)
 }
@@ -980,7 +1003,16 @@ a {
     flex-direction:column;
     gap:12px
   }
-  .queue-head input {
+  .record-filters {
+    width:100%;
+    align-items:stretch;
+    flex-wrap:wrap
+  }
+  .record-filters label {
+    flex:1;
+    min-width:130px
+  }
+  .record-filters select,.record-filters input {
     width:100%
   }
   .record {
