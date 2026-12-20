@@ -1,59 +1,56 @@
 # RoadWatch CUDA
 
-RoadWatch is a reproducible road damage detection prototype and engineering case study built around the RDD2022 dataset. It records a weak but real model baseline, checks a custom CUDA preprocessing kernel against a CPU reference, and compares preprocessing paths on Kaggle Tesla T4 hardware. The public site is a static report viewer; it does not perform live inference.
+RoadWatch is a road-damage detection prototype and engineering case study using the RDD2022 dataset. It keeps an early baseline alongside a validation-selected run, a measured CUDA preprocessing comparison, and a static report viewer. The public site does not run model inference.
 
-## Project status
+## Model results
 
-The only saved model evaluation is the **one epoch baseline** below. No improved run, per-class AP, mAP, PR curve, or image-level predictions have been supplied. The dashboard labels those items unavailable and does not invent detection examples.
+Both runs use the same seeded image-level subset: 1,200 images, split 840 train / 180 validation / 180 test. The first run is preserved as the baseline. The later run completed eight epochs; the checkpoint with the best validation mAP@0.50 was epoch 5. Confidence was selected on validation data, then the held-out test split was evaluated once.
 
-| Run | Test images | Model / epochs | Precision | Recall | F1 | mAP@0.5 |
-| --- | ---: | --- | ---: | ---: | ---: | ---: |
-| Baseline | 180 | Faster R-CNN ResNet50 FPN v2 / 1 | 22.93% | 18.95% | 20.75%* | Not measured |
+| Run | Epochs / checkpoint | Test confidence | Precision | Recall | F1* | mAP@0.50 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1 / 1 | 0.45 | 22.93% | 18.95% | 20.75% | Not measured |
+| Validation-selected | 8 / 5 | 0.80 | 32.08% | 34.27% | 33.14% | 26.22% |
 
-Baseline details: 1,200 sampled images with seeded image-level 70/15/15 split (840 train, 180 validation, 180 test), 420 optimizer steps, mean training loss 0.29609, 374.8 seconds on one Tesla T4 (`cuda:0`). Both T4s were visible in the Kaggle runtime, but training used one. Test matching used confidence 0.45 and IoU 0.50: 47 TP, 158 FP, 201 FN. F1 is calculated from the saved TP/FP/FN counts; it was not a separately reported metric. Do not treat the model as deployment-ready.
+The baseline counts were 47 TP, 158 FP, and 201 FN. The later run counts were 85 TP, 180 FP, and 163 FN over 180 test images. The precision and recall rows use different confidence thresholds, so they are not a same-threshold comparison. The later run trained on one Tesla T4 (`cuda:0`); two T4s were visible. Training plus per-epoch validation took about 61 minutes. This model remains a prototype, not a deployment-ready road-safety system.
 
-## Preprocessing benchmark
+Per-class test AP@0.50 for the validation-selected checkpoint:
 
-Measured in the Kaggle notebook on a Tesla T4 using identical uint8 NHWC batches of 8 RGB images at 512×512, with float32 normalized output, 5 warmups, and 25 repeats.
+| Class | AP@0.50 | Ground-truth objects |
+| --- | ---: | ---: |
+| D00 longitudinal crack | 26.57% | 121 |
+| D10 transverse crack | 28.02% | 54 |
+| D20 alligator crack | 31.75% | 40 |
+| D40 pothole | 18.56% | 33 |
+
+`F1` is calculated from the recorded test precision and recall; it was not separately emitted by Kaggle. AP is computed with class-aware matching at IoU 0.50 and a precision envelope. No mAP@0.50:0.95 is reported.
+
+The full report has 265 individual predictions and six example triplets (raw, ground truth, prediction), including missed-ground-truth and false-positive cases. The JSON report is [`results/roadwatch_report.json`](results/roadwatch_report.json); seed, split, checkpoint and threshold details are in [`results/run_metadata.json`](results/run_metadata.json). The JPGs remain in the Kaggle output bundle rather than Git, in keeping with the project rule against committing dataset images. Extract the bundle you downloaded from Kaggle and use **Add example JPGs** in the dashboard to view them locally in your browser.
+
+## CUDA preprocessing benchmark
+
+Latest measured Kaggle output: Tesla T4, batch 8, 512×512 RGB uint8, float32 normalized output, 5 warmups, 25 repeats.
 
 | Path | Median | p90 | Throughput |
 | --- | ---: | ---: | ---: |
-| CPU NumPy | 5.060 ms | 5.350 ms | 1,581 img/s |
-| PyTorch GPU + host-to-device | 1.784 ms | 1.842 ms | 4,483 img/s |
-| CuPy RawKernel + host-to-device | 1.342 ms | 1.376 ms | 5,962 img/s |
+| CPU NumPy | 5.494 ms | 5.828 ms | 1,456 img/s |
+| PyTorch GPU + host-to-device | 2.394 ms | 2.443 ms | 3,342 img/s |
+| CuPy RawKernel + host-to-device | 1.467 ms | 1.518 ms | 5,454 img/s |
 
-The GPU timings include host-to-device transfer and synchronization. Device-to-host transfer is excluded because output remains on the GPU. The custom kernel matched the CPU reference with maximum absolute error `5.96e-8`. This is preprocessing-only: it is not an end-to-end detector latency measurement and does not establish a detector speedup. The benchmark used a custom kernel separately; the saved training/evaluation run uses the standard PyTorch CUDA path.
+GPU timings include host-to-device transfer and synchronization. Device-to-host transfer is excluded because results remain on-device. The custom CUDA output matched the CPU reference with maximum absolute error `5.96e-8`. These are preprocessing-only measurements; they are not end-to-end detector timings. No detector speedup is claimed. See [`results/preprocess_benchmark.json`](results/preprocess_benchmark.json).
 
-Raw result: [`results/preprocess_benchmark.json`](results/preprocess_benchmark.json). Baseline report: [`results/kaggle_run_summary.json`](results/kaggle_run_summary.json).
+## Dataset and labels
 
-## Dataset and class mapping
+The notebook uses the verified Kaggle input [`aliabdelmenam/rdd-2022`](https://www.kaggle.com/datasets/aliabdelmenam/rdd-2022), a YOLO-format RDD2022 export listed as CC BY-SA 4.0. See [`data/README.md`](data/README.md) for attribution and handling notes. YOLO IDs 0, 1, 2, and 4 map to D00, D10, D20, and D40. ID 3 (“other corruption”) is excluded. The split is random at image level; related route frames may cross partitions, so generalization to new routes is not established.
 
-The notebook uses the verified Kaggle input `aliabdelmenam/rdd-2022`, a YOLO-format RDD2022 export listed as CC BY-SA 4.0. See [`data/README.md`](data/README.md) for attribution and handling notes. The target mapping is YOLO IDs 0, 1, 2, and 4 to D00 longitudinal crack, D10 transverse crack, D20 alligator crack, and D40 pothole. ID 3 (“other corruption”) is excluded. The current image-level random split can place related images across partitions; route/source grouped splitting would be a stronger generalization study where metadata permits. The test set must not be used to choose thresholds or model configuration.
+## Run on Kaggle
 
-## Architecture
+Use [`notebooks/roadwatch_cuda_rdd2022.ipynb`](notebooks/roadwatch_cuda_rdd2022.ipynb) in Kaggle. Configure **GPU T4 x2**, attach the verified RDD2022 dataset, and run cells in order. Both GPUs are checked; training runs on one. The notebook trains for up to ten epochs with early stopping, selects a checkpoint and confidence threshold on validation, evaluates test once, and creates a report bundle. The earlier one-epoch baseline remains separately recorded above and in `results/kaggle_run_summary.json`.
 
-```text
-RDD2022 Kaggle input
-        │
-        ├── Notebook: parse labels → seeded split → train/evaluate baseline
-        ├── Notebook: CPU reference ↔ custom CUDA correctness + timing
-        └── JSON export → React/Vite report viewer → static Vercel hosting
-```
+The report bundle contains the full JSON, benchmark JSON, metadata, and example JPGs. The checkpoint is saved separately. Keep model weights, the full dataset, credentials, and private footage out of Git.
 
-The notebook uses a Faster R-CNN ResNet50 FPN v2 baseline and contains the custom CuPy RawKernel preprocessing experiment. The React/Vite frontend loads a bundled summary report or a user-selected JSON report in the browser. Vercel serves static frontend and report assets; it does not run Kaggle, CUDA, or model inference.
+## Dashboard
 
-## Run the notebook
-
-1. Import [`notebooks/roadwatch_cuda_rdd2022.ipynb`](notebooks/roadwatch_cuda_rdd2022.ipynb) into Kaggle and configure GPU T4 x2.
-2. Add the RDD2022 input dataset. The notebook checks visible GPUs and starts on one T4.
-3. Run notebook cells in order, verify split and class counts, and download generated report artifacts from Kaggle output.
-4. Do not describe a new evaluation as improved unless its saved outputs support that claim. Evaluate the held-out test set once after model and threshold selection.
-
-The Kaggle session is user-managed and is not part of local build or deploy steps. Keep Kaggle credentials out of Git. Do not commit dataset images, weights, private footage, or credentials.
-
-## Run the dashboard locally
-
-Requires Node.js 20 or newer and npm.
+Requires Node.js 20 or newer and npm:
 
 ```bash
 cd web
@@ -61,21 +58,12 @@ npm install
 npm run dev
 ```
 
-Use **Load report JSON** to inspect a notebook export. Summary-only reports display metrics without per-image rows. Reports with an `items` array can display image-level records. The viewer cannot create ground-truth or predicted images when they are absent from the export. A severity field is a review-priority heuristic, not an engineering safety determination. GPS is displayed only when present in an uploaded report.
+The public page loads the bundled baseline, full run report, and benchmark JSON. The six example images are not deployed as static assets. Extract them from the Kaggle ZIP and use **Add example JPGs** to view raw, ground-truth, and prediction layers locally; these files stay in the browser session. The report viewer also accepts JSON uploads and has no live inference. Severity is a review-priority heuristic, not an engineering safety determination. GPS is shown only if the report contains it.
 
-To create a static build, run `npm run build` from `web/`. Local build verification was unavailable in the current environment because npm is not installed. The Vercel production deployment succeeded using the `web/` root and Vite preset.
+Vercel hosts static assets only; Kaggle runs the GPU work. The production demo is [roadwatch-cuda.vercel.app](https://roadwatch-cuda.vercel.app/). A local Vite build could not be run in this environment because npm is absent; Vercel builds on pushes to `main`.
 
 ## Public links
 
 - GitHub: [Vinayk393/roadwatch-cuda](https://github.com/Vinayk393/roadwatch-cuda)
 - Demo: [roadwatch-cuda.vercel.app](https://roadwatch-cuda.vercel.app/)
 - Kaggle notebook: [roadwatch-cuda-rdd2022](https://www.kaggle.com/code/vinayk007/roadwatch-cuda-rdd2022)
-
-## Limitations and next evidence needed
-
-- The baseline is low quality and is not suitable for dispatch or autonomous decisions.
-- There is no multi-epoch improved run, mAP, class-wise performance, PR curve, or threshold selection record.
-- The saved report has summary metrics only. There are no individual detections, annotated frames, or verified failure cases in the repository.
-- CUDA measurements cover preprocessing only; no detector end-to-end latency breakdown was measured.
-- `D00`, `D10`, `D20`, and `D40` are included; ID 3 is excluded.
-- Severity is a review-priority heuristic, not a safety determination. GPS is not inferred.

@@ -1,0 +1,4835 @@
+{
+  "project": "RoadWatch CUDA",
+  "generated_at": "2026-12-20T03:54:54Z",
+  "dataset": "RDD2022 Kaggle YOLO export",
+  "summary_only": false,
+  "metrics": {
+    "images": 180,
+    "confidence_threshold": 0.8000000000000002,
+    "iou_threshold": 0.5,
+    "true_positives": 85,
+    "false_positives": 180,
+    "false_negatives": 163,
+    "precision": 0.32075471698113206,
+    "recall": 0.34274193548387094,
+    "per_class": {
+      "D00": {
+        "name": "Longitudinal crack",
+        "ground_truth": 121,
+        "true_positives": 47,
+        "false_positives": 108,
+        "false_negatives": 74,
+        "precision": 0.3032258064516129,
+        "recall": 0.3884297520661157,
+        "ap50": 0.2656627415604309
+      },
+      "D10": {
+        "name": "Transverse crack",
+        "ground_truth": 54,
+        "true_positives": 18,
+        "false_positives": 32,
+        "false_negatives": 36,
+        "precision": 0.36,
+        "recall": 0.3333333333333333,
+        "ap50": 0.2801609684941289
+      },
+      "D20": {
+        "name": "Alligator crack",
+        "ground_truth": 40,
+        "true_positives": 14,
+        "false_positives": 29,
+        "false_negatives": 26,
+        "precision": 0.32558139534883723,
+        "recall": 0.35,
+        "ap50": 0.31751678994496557
+      },
+      "D40": {
+        "name": "Pothole",
+        "ground_truth": 33,
+        "true_positives": 6,
+        "false_positives": 11,
+        "false_negatives": 27,
+        "precision": 0.35294117647058826,
+        "recall": 0.18181818181818182,
+        "ap50": 0.18557073020284698
+      }
+    },
+    "map50": 0.26222780755059305,
+    "selected_checkpoint_epoch": 5
+  },
+  "validation": {
+    "images": 180,
+    "confidence_threshold": 0.8000000000000002,
+    "iou_threshold": 0.5,
+    "true_positives": 88,
+    "false_positives": 148,
+    "false_negatives": 180,
+    "precision": 0.3728813559322034,
+    "recall": 0.3283582089552239,
+    "per_class": {
+      "D00": {
+        "name": "Longitudinal crack",
+        "ground_truth": 116,
+        "true_positives": 43,
+        "false_positives": 89,
+        "false_negatives": 73,
+        "precision": 0.32575757575757575,
+        "recall": 0.3706896551724138,
+        "ap50": 0.25792058075407026
+      },
+      "D10": {
+        "name": "Transverse crack",
+        "ground_truth": 68,
+        "true_positives": 15,
+        "false_positives": 21,
+        "false_negatives": 53,
+        "precision": 0.4166666666666667,
+        "recall": 0.22058823529411764,
+        "ap50": 0.28970321004226873
+      },
+      "D20": {
+        "name": "Alligator crack",
+        "ground_truth": 45,
+        "true_positives": 20,
+        "false_positives": 30,
+        "false_negatives": 25,
+        "precision": 0.4,
+        "recall": 0.4444444444444444,
+        "ap50": 0.4070883925522039
+      },
+      "D40": {
+        "name": "Pothole",
+        "ground_truth": 39,
+        "true_positives": 10,
+        "false_positives": 8,
+        "false_negatives": 29,
+        "precision": 0.5555555555555556,
+        "recall": 0.2564102564102564,
+        "ap50": 0.2560400560488148
+      }
+    },
+    "map50": 0.30268805984933944
+  },
+  "class_counts": {
+    "train": {
+      "D00": 548,
+      "D10": 253,
+      "D20": 213,
+      "D40": 137
+    },
+    "validation": {
+      "D00": 116,
+      "D10": 68,
+      "D20": 45,
+      "D40": 39
+    },
+    "test": {
+      "D00": 121,
+      "D10": 54,
+      "D20": 40,
+      "D40": 33
+    }
+  },
+  "summary": {
+    "images_processed": 180,
+    "detections": 265,
+    "model": "Faster R-CNN ResNet50 FPN v2",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "epochs": 8,
+    "selected_checkpoint_epoch": 5,
+    "max_epochs": 10,
+    "confidence_threshold": 0.8000000000000002,
+    "train_images": 840,
+    "validation_images": 180,
+    "test_images": 180,
+    "mean_training_loss": 0.11517734430228649,
+    "training_history": [
+      {
+        "epoch": 1,
+        "mean_training_loss": 0.2977398974333136,
+        "validation_map50": 0.16180902023441407,
+        "validation_precision": 0.17493472584856398,
+        "validation_recall": 0.25,
+        "validation_f1": 0.20583717357910908,
+        "validation_threshold": 0.30000000000000004,
+        "seconds": 462.6
+      },
+      {
+        "epoch": 2,
+        "mean_training_loss": 0.22874082398955667,
+        "validation_map50": 0.24875877085956716,
+        "validation_precision": 0.4114285714285714,
+        "validation_recall": 0.26865671641791045,
+        "validation_f1": 0.3250564334085779,
+        "validation_threshold": 0.6500000000000001,
+        "seconds": 456.8
+      },
+      {
+        "epoch": 3,
+        "mean_training_loss": 0.20821063016940441,
+        "validation_map50": 0.2885559307100626,
+        "validation_precision": 0.39805825242718446,
+        "validation_recall": 0.30597014925373134,
+        "validation_f1": 0.3459915611814346,
+        "validation_threshold": 0.6500000000000001,
+        "seconds": 455.1
+      },
+      {
+        "epoch": 4,
+        "mean_training_loss": 0.18188607657461295,
+        "validation_map50": 0.2833045700294072,
+        "validation_precision": 0.37453183520599254,
+        "validation_recall": 0.373134328358209,
+        "validation_f1": 0.3738317757009346,
+        "validation_threshold": 0.5500000000000002,
+        "seconds": 457.8
+      },
+      {
+        "epoch": 5,
+        "mean_training_loss": 0.1635517794389411,
+        "validation_map50": 0.30268805984933944,
+        "validation_precision": 0.3728813559322034,
+        "validation_recall": 0.3283582089552239,
+        "validation_f1": 0.34920634920634924,
+        "validation_threshold": 0.8000000000000002,
+        "seconds": 455.5
+      },
+      {
+        "epoch": 6,
+        "mean_training_loss": 0.14809366530278653,
+        "validation_map50": 0.2901434024348747,
+        "validation_precision": 0.36610169491525424,
+        "validation_recall": 0.40298507462686567,
+        "validation_f1": 0.3836589698046181,
+        "validation_threshold": 0.6000000000000002,
+        "seconds": 454.4
+      },
+      {
+        "epoch": 7,
+        "mean_training_loss": 0.12429130934733187,
+        "validation_map50": 0.2862499279028683,
+        "validation_precision": 0.3805970149253731,
+        "validation_recall": 0.3805970149253731,
+        "validation_f1": 0.3805970149253731,
+        "validation_threshold": 0.6500000000000001,
+        "seconds": 459.0
+      },
+      {
+        "epoch": 8,
+        "mean_training_loss": 0.11517734430228649,
+        "validation_map50": 0.2854057275757026,
+        "validation_precision": 0.4334763948497854,
+        "validation_recall": 0.376865671641791,
+        "validation_f1": 0.4031936127744511,
+        "validation_threshold": 0.6500000000000001,
+        "seconds": 458.5
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "example_01",
+      "kind": "missed_ground_truth",
+      "image": "India_008789.jpg",
+      "raw": "example_01_raw.jpg",
+      "ground_truth": "example_01_ground_truth.jpg",
+      "prediction": "example_01_prediction.jpg",
+      "false_positive_count": 0,
+      "missed_ground_truth_count": 1
+    },
+    {
+      "id": "example_02",
+      "kind": "false_positive",
+      "image": "China_MotorBike_001145.jpg",
+      "raw": "example_02_raw.jpg",
+      "ground_truth": "example_02_ground_truth.jpg",
+      "prediction": "example_02_prediction.jpg",
+      "false_positive_count": 2,
+      "missed_ground_truth_count": 2
+    },
+    {
+      "id": "example_03",
+      "kind": "matched_detection",
+      "image": "China_MotorBike_000898.jpg",
+      "raw": "example_03_raw.jpg",
+      "ground_truth": "example_03_ground_truth.jpg",
+      "prediction": "example_03_prediction.jpg",
+      "false_positive_count": 0,
+      "missed_ground_truth_count": 0
+    },
+    {
+      "id": "example_04",
+      "kind": "additional_test_frame",
+      "image": "India_001303.jpg",
+      "raw": "example_04_raw.jpg",
+      "ground_truth": "example_04_ground_truth.jpg",
+      "prediction": "example_04_prediction.jpg",
+      "false_positive_count": 0,
+      "missed_ground_truth_count": 0
+    },
+    {
+      "id": "example_05",
+      "kind": "additional_test_frame",
+      "image": "Norway_002566.jpg",
+      "raw": "example_05_raw.jpg",
+      "ground_truth": "example_05_ground_truth.jpg",
+      "prediction": "example_05_prediction.jpg",
+      "false_positive_count": 0,
+      "missed_ground_truth_count": 0
+    },
+    {
+      "id": "example_06",
+      "kind": "additional_test_frame",
+      "image": "Czech_002447.jpg",
+      "raw": "example_06_raw.jpg",
+      "ground_truth": "example_06_ground_truth.jpg",
+      "prediction": "example_06_prediction.jpg",
+      "false_positive_count": 0,
+      "missed_ground_truth_count": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "T0001-01",
+      "image": "China_MotorBike_000898.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9201,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        194.93,
+        0.0,
+        235.28,
+        512.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0005-01",
+      "image": "Czech_002447.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.922,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        221.06,
+        473.78,
+        412.89,
+        496.99
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0005-02",
+      "image": "Czech_002447.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8117,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        243.94,
+        448.52,
+        270.86,
+        471.92
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0006-01",
+      "image": "China_MotorBike_001145.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8392,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        210.93,
+        6.81,
+        306.05,
+        505.21
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0006-02",
+      "image": "China_MotorBike_001145.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8132,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        260.24,
+        163.33,
+        450.82,
+        214.58
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0007-01",
+      "image": "Japan_000423.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8985,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        561.56,
+        546.37,
+        599.9,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0008-01",
+      "image": "India_003732.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9042,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        8.4,
+        557.2,
+        62.35,
+        641.12
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0009-01",
+      "image": "Japan_013016.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9359,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        2.45,
+        61.33,
+        73.89,
+        129.57
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0009-02",
+      "image": "Japan_013016.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8846,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        53.2,
+        99.27,
+        420.99,
+        393.68
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0009-03",
+      "image": "Japan_013016.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8686,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        222.84,
+        65.94,
+        263.05,
+        103.05
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0009-04",
+      "image": "Japan_013016.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8563,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        199.74,
+        196.31,
+        412.34,
+        247.07
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0019-01",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9769,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        456.61,
+        477.86,
+        602.35,
+        630.02
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0019-02",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9598,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        409.43,
+        558.71,
+        465.66,
+        638.34
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0019-03",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9543,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        224.8,
+        500.56,
+        242.27,
+        552.31
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0019-04",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9393,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        445.99,
+        469.21,
+        463.89,
+        505.72
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0019-05",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9052,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        248.85,
+        425.5,
+        262.36,
+        456.98
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0019-06",
+      "image": "United_States_002425.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.816,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        226.77,
+        421.32,
+        259.89,
+        548.46
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0020-01",
+      "image": "India_000046.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9723,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        2.29,
+        479.04,
+        326.86,
+        607.56
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0020-02",
+      "image": "India_000046.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8415,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        183.42,
+        603.14,
+        202.52,
+        656.9
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0020-03",
+      "image": "India_000046.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8328,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        370.22,
+        539.27,
+        395.72,
+        585.34
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0021-01",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9903,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        14.45,
+        10.35,
+        223.72,
+        413.24
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0021-02",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9864,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        288.6,
+        27.76,
+        415.2,
+        486.01
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0021-03",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9557,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        280.64,
+        37.37,
+        337.88,
+        239.03
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0021-04",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8658,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        356.31,
+        284.46,
+        428.57,
+        485.7
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0021-05",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8315,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        205.59,
+        10.2,
+        219.61,
+        44.74
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0021-06",
+      "image": "China_MotorBike_001063.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8145,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        182.0,
+        8.57,
+        221.01,
+        75.4
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0022-01",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9305,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        451.84,
+        426.12,
+        637.08,
+        606.91
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0022-02",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9211,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        362.12,
+        433.76,
+        385.7,
+        490.4
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0022-03",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9164,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        536.55,
+        421.69,
+        638.76,
+        478.4
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0022-04",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8585,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        350.48,
+        377.23,
+        377.68,
+        419.3
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0022-05",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8516,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        233.36,
+        450.49,
+        287.97,
+        594.03
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0022-06",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8394,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        542.63,
+        504.75,
+        639.89,
+        600.53
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0022-07",
+      "image": "United_States_004070.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8111,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        348.9,
+        367.01,
+        394.93,
+        496.23
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0024-01",
+      "image": "China_MotorBike_001579.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8495,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        147.79,
+        49.45,
+        245.78,
+        451.74
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0027-01",
+      "image": "Japan_000878.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8915,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        233.39,
+        336.04,
+        319.28,
+        509.29
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0028-01",
+      "image": "United_States_004352.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.96,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        202.43,
+        430.43,
+        237.91,
+        449.02
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0028-02",
+      "image": "United_States_004352.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9588,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        44.6,
+        498.82,
+        319.54,
+        640.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0028-03",
+      "image": "United_States_004352.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9027,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        41.87,
+        474.56,
+        196.18,
+        501.42
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0028-04",
+      "image": "United_States_004352.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8961,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        5.59,
+        479.47,
+        555.07,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0028-05",
+      "image": "United_States_004352.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.815,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        287.48,
+        591.55,
+        321.71,
+        636.77
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0030-01",
+      "image": "United_States_004601.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8089,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        360.75,
+        382.74,
+        515.31,
+        640.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0032-01",
+      "image": "United_States_001998.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.897,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        318.39,
+        376.21,
+        345.17,
+        429.31
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0032-02",
+      "image": "United_States_001998.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8435,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        419.69,
+        461.57,
+        502.43,
+        531.65
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0034-01",
+      "image": "Japan_012052.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9396,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        55.21,
+        193.55,
+        564.72,
+        508.52
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0034-02",
+      "image": "Japan_012052.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9078,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        190.97,
+        88.47,
+        217.93,
+        113.71
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0034-03",
+      "image": "Japan_012052.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8897,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        22.36,
+        242.17,
+        390.08,
+        491.75
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0034-04",
+      "image": "Japan_012052.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8477,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        303.54,
+        56.5,
+        379.76,
+        163.29
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0035-01",
+      "image": "United_States_002208.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9754,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        18.74,
+        384.73,
+        423.51,
+        634.68
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0036-01",
+      "image": "United_States_002099.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9663,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        465.38,
+        464.91,
+        640.0,
+        592.52
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0036-02",
+      "image": "United_States_002099.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9374,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        279.74,
+        390.11,
+        319.29,
+        439.57
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0036-03",
+      "image": "United_States_002099.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9244,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        270.49,
+        391.51,
+        405.06,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0037-01",
+      "image": "Japan_005997.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8143,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        341.49,
+        505.73,
+        489.66,
+        531.78
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0038-01",
+      "image": "Japan_005248.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8624,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        407.49,
+        256.35,
+        500.11,
+        278.96
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0038-02",
+      "image": "Japan_005248.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.854,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        27.92,
+        428.12,
+        600.0,
+        496.83
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0039-01",
+      "image": "Norway_007666.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.9211,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        1450.1,
+        1636.76,
+        1568.58,
+        1747.06
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0039-02",
+      "image": "Norway_007666.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8031,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        1058.28,
+        1048.54,
+        1281.77,
+        1140.55
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0040-01",
+      "image": "Norway_002420.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8395,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        893.26,
+        984.32,
+        948.61,
+        1194.02
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0042-01",
+      "image": "Czech_002280.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9279,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        104.58,
+        460.26,
+        169.93,
+        483.02
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0043-01",
+      "image": "Japan_000763.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9154,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        198.44,
+        332.34,
+        226.3,
+        500.01
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0043-02",
+      "image": "Japan_000763.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8886,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        66.72,
+        490.44,
+        117.84,
+        594.36
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0045-01",
+      "image": "Japan_005661.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.963,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        12.39,
+        409.26,
+        268.18,
+        596.76
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0045-02",
+      "image": "Japan_005661.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9129,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        50.68,
+        366.35,
+        550.13,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0045-03",
+      "image": "Japan_005661.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8879,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        12.82,
+        420.4,
+        291.9,
+        445.18
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0045-04",
+      "image": "Japan_005661.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8006,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        73.5,
+        545.66,
+        154.29,
+        597.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0046-01",
+      "image": "United_States_000313.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.952,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        372.68,
+        479.77,
+        422.25,
+        630.11
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0046-02",
+      "image": "United_States_000313.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.831,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        54.4,
+        499.03,
+        148.67,
+        521.63
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0047-01",
+      "image": "India_007789.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8681,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        415.21,
+        487.99,
+        447.78,
+        503.58
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0048-01",
+      "image": "Japan_001058.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8954,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        246.3,
+        444.97,
+        360.8,
+        461.46
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0048-02",
+      "image": "Japan_001058.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8518,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        227.2,
+        464.91,
+        466.64,
+        495.12
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0048-03",
+      "image": "Japan_001058.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8007,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        277.41,
+        445.54,
+        576.82,
+        597.71
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0049-01",
+      "image": "Japan_011072.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8772,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        440.95,
+        369.44,
+        499.6,
+        466.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0049-02",
+      "image": "Japan_011072.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8542,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        181.66,
+        375.52,
+        574.62,
+        594.56
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0051-01",
+      "image": "Japan_012760.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8963,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        118.74,
+        422.48,
+        507.29,
+        458.81
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0051-02",
+      "image": "Japan_012760.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8372,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1.37,
+        558.62,
+        240.54,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0052-01",
+      "image": "Norway_004876.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9127,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1832.41,
+        1599.4,
+        2005.31,
+        1980.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0052-02",
+      "image": "Norway_004876.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8402,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1286.63,
+        1134.54,
+        1339.02,
+        1175.44
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0052-03",
+      "image": "Norway_004876.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8167,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1274.01,
+        1124.41,
+        1348.33,
+        1185.76
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0052-04",
+      "image": "Norway_004876.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8102,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1762.03,
+        1420.64,
+        1961.68,
+        1814.37
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0053-01",
+      "image": "United_States_002288.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9649,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        204.99,
+        478.21,
+        244.07,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0054-01",
+      "image": "Japan_006533.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9538,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        102.55,
+        405.92,
+        177.74,
+        474.21
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0055-01",
+      "image": "China_MotorBike_000441.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9109,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        9.45,
+        209.91,
+        512.0,
+        256.72
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0055-02",
+      "image": "China_MotorBike_000441.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8741,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        331.63,
+        228.27,
+        512.0,
+        251.13
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0057-01",
+      "image": "United_States_003408.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9182,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        305.21,
+        430.49,
+        342.27,
+        542.26
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0057-02",
+      "image": "United_States_003408.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8926,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        132.1,
+        393.26,
+        174.65,
+        418.41
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-01",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.98,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        190.07,
+        393.66,
+        598.27,
+        626.33
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0060-02",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9012,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        185.14,
+        402.88,
+        263.94,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-03",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8829,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        208.52,
+        373.67,
+        394.78,
+        618.44
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-04",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8721,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        365.98,
+        440.69,
+        600.48,
+        633.7
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-05",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8719,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        211.06,
+        400.29,
+        264.75,
+        560.57
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-06",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8306,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        268.67,
+        371.03,
+        326.38,
+        473.44
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0060-07",
+      "image": "United_States_004621.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8026,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        265.21,
+        379.35,
+        340.24,
+        553.49
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0063-01",
+      "image": "Japan_005538.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9219,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        5.91,
+        330.9,
+        277.04,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0063-02",
+      "image": "Japan_005538.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9022,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        75.62,
+        506.16,
+        571.49,
+        567.98
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0063-03",
+      "image": "Japan_005538.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8257,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        147.34,
+        276.66,
+        195.49,
+        342.69
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0064-01",
+      "image": "Japan_005606.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.95,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        537.15,
+        488.71,
+        595.29,
+        560.73
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0065-01",
+      "image": "Norway_008039.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9636,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1540.68,
+        1207.6,
+        1676.05,
+        1443.26
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0065-02",
+      "image": "Norway_008039.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8889,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1371.13,
+        1173.9,
+        1499.99,
+        1866.29
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0065-03",
+      "image": "Norway_008039.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8727,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1554.18,
+        1232.54,
+        1639.97,
+        1401.45
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0065-04",
+      "image": "Norway_008039.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8708,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1570.8,
+        1606.0,
+        1677.62,
+        2005.82
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0065-05",
+      "image": "Norway_008039.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8306,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1690.16,
+        1657.85,
+        1776.37,
+        1861.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0067-01",
+      "image": "United_States_000844.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9422,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        250.81,
+        371.22,
+        285.48,
+        640.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0067-02",
+      "image": "United_States_000844.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9212,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        330.83,
+        480.95,
+        409.34,
+        635.24
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0068-01",
+      "image": "Japan_006790.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9204,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        349.54,
+        322.88,
+        417.59,
+        590.11
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0068-02",
+      "image": "Japan_006790.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8128,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        3.94,
+        266.21,
+        153.84,
+        363.75
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0068-03",
+      "image": "Japan_006790.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8082,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        349.72,
+        341.12,
+        382.3,
+        455.04
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0073-01",
+      "image": "India_000996.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9361,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        490.71,
+        414.33,
+        533.41,
+        450.69
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0073-02",
+      "image": "India_000996.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8053,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        403.75,
+        407.18,
+        694.75,
+        580.4
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0078-01",
+      "image": "Norway_008145.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9514,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1660.79,
+        1540.57,
+        1848.38,
+        2021.97
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0078-02",
+      "image": "Norway_008145.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8468,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1557.74,
+        1112.46,
+        1811.01,
+        1423.41
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0079-01",
+      "image": "United_States_002951.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9333,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        342.3,
+        454.34,
+        464.61,
+        613.38
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0079-02",
+      "image": "United_States_002951.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8256,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        293.73,
+        387.98,
+        472.24,
+        626.63
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0080-01",
+      "image": "Japan_012757.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9511,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        361.77,
+        365.97,
+        493.05,
+        555.22
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0080-02",
+      "image": "Japan_012757.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8176,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        2.55,
+        444.5,
+        110.87,
+        467.03
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0081-01",
+      "image": "Japan_001313.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9063,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        154.86,
+        487.16,
+        271.77,
+        517.5
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0082-01",
+      "image": "India_004014.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.935,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        384.48,
+        488.18,
+        519.96,
+        544.82
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0084-01",
+      "image": "Japan_005650.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8838,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        183.26,
+        430.5,
+        245.07,
+        480.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0085-01",
+      "image": "India_006412.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.9293,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        195.13,
+        511.73,
+        215.66,
+        530.67
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0086-01",
+      "image": "Norway_003794.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8396,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1470.75,
+        1151.34,
+        1851.81,
+        2034.85
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0087-01",
+      "image": "Japan_007253.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9188,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        304.28,
+        569.36,
+        600.0,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0089-01",
+      "image": "Japan_001358.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8538,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        230.22,
+        318.16,
+        245.65,
+        373.8
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0090-01",
+      "image": "United_States_004226.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9839,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        195.59,
+        483.76,
+        223.65,
+        541.4
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0092-01",
+      "image": "Japan_006995.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9019,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        475.87,
+        444.34,
+        600.0,
+        470.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0092-02",
+      "image": "Japan_006995.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9015,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        24.28,
+        310.9,
+        205.46,
+        583.73
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0092-03",
+      "image": "Japan_006995.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8205,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        316.58,
+        309.5,
+        419.63,
+        332.93
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0093-01",
+      "image": "United_States_004258.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9247,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        292.23,
+        512.94,
+        315.16,
+        634.58
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0093-02",
+      "image": "United_States_004258.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9044,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        137.44,
+        502.61,
+        178.46,
+        556.86
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0093-03",
+      "image": "United_States_004258.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8827,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        94.23,
+        498.7,
+        181.39,
+        636.47
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0093-04",
+      "image": "United_States_004258.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8422,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        443.36,
+        538.24,
+        626.01,
+        579.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0094-01",
+      "image": "India_006113.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8204,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        681.83,
+        523.49,
+        718.05,
+        551.94
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0095-01",
+      "image": "Japan_000992.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8246,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        118.17,
+        419.93,
+        594.14,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0100-01",
+      "image": "Japan_010543.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8599,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        180.76,
+        399.61,
+        444.78,
+        422.76
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0101-01",
+      "image": "United_States_002242.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9816,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        372.2,
+        568.74,
+        405.12,
+        638.71
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0101-02",
+      "image": "United_States_002242.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9603,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        141.72,
+        498.97,
+        262.88,
+        638.96
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0101-03",
+      "image": "United_States_002242.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8448,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        54.08,
+        556.11,
+        206.65,
+        583.41
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0103-01",
+      "image": "Japan_007042.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9725,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        278.33,
+        471.18,
+        355.04,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0105-01",
+      "image": "India_001251.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.9389,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        279.99,
+        635.07,
+        388.83,
+        681.34
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0105-02",
+      "image": "India_001251.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8125,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        233.61,
+        632.76,
+        444.73,
+        716.8
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0107-01",
+      "image": "United_States_002059.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9782,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        158.45,
+        355.97,
+        204.77,
+        475.76
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0107-02",
+      "image": "United_States_002059.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9431,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        8.77,
+        483.45,
+        63.85,
+        628.87
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0107-03",
+      "image": "United_States_002059.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8217,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        87.66,
+        387.49,
+        108.26,
+        422.7
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0109-01",
+      "image": "China_MotorBike_001672.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9568,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        328.43,
+        2.18,
+        372.97,
+        223.8
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0109-02",
+      "image": "China_MotorBike_001672.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8576,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        330.64,
+        405.88,
+        495.92,
+        445.01
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0110-01",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9792,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        255.4,
+        511.65,
+        269.91,
+        558.3
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0110-02",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9615,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        205.74,
+        421.4,
+        244.45,
+        622.03
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0110-03",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8722,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        300.71,
+        410.18,
+        327.45,
+        449.99
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0110-04",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8533,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        574.1,
+        554.92,
+        640.0,
+        579.23
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0110-05",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8407,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        216.99,
+        427.81,
+        244.36,
+        558.25
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0110-06",
+      "image": "United_States_003815.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8008,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        449.58,
+        433.59,
+        628.41,
+        540.47
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0111-01",
+      "image": "India_006644.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9323,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        384.68,
+        543.19,
+        422.25,
+        622.77
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0111-02",
+      "image": "India_006644.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8503,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        372.08,
+        524.16,
+        505.04,
+        685.35
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0112-01",
+      "image": "Japan_000793.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9535,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        257.99,
+        339.22,
+        272.92,
+        385.6
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0114-01",
+      "image": "Czech_000853.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.971,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        299.03,
+        405.01,
+        343.31,
+        508.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0115-01",
+      "image": "Japan_002762.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9729,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        59.8,
+        405.57,
+        178.24,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0115-02",
+      "image": "Japan_002762.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8524,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        151.34,
+        490.42,
+        340.57,
+        519.59
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0115-03",
+      "image": "Japan_002762.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.846,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        186.34,
+        263.07,
+        239.55,
+        375.36
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0116-01",
+      "image": "Japan_001673.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9845,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        213.38,
+        373.5,
+        481.36,
+        587.79
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0116-02",
+      "image": "Japan_001673.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8512,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        277.98,
+        378.93,
+        414.7,
+        515.71
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0116-03",
+      "image": "Japan_001673.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8471,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        261.86,
+        461.83,
+        380.46,
+        503.22
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0117-01",
+      "image": "Japan_012554.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9827,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        54.49,
+        317.53,
+        469.56,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0117-02",
+      "image": "Japan_012554.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9432,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        196.45,
+        341.07,
+        430.66,
+        576.17
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0117-03",
+      "image": "Japan_012554.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8562,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        127.44,
+        298.65,
+        168.15,
+        336.64
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0117-04",
+      "image": "Japan_012554.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8339,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        286.36,
+        387.24,
+        427.75,
+        582.38
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0117-05",
+      "image": "Japan_012554.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8025,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        111.88,
+        364.87,
+        201.42,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0118-01",
+      "image": "United_States_001282.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9446,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        223.07,
+        392.64,
+        245.88,
+        416.87
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0118-02",
+      "image": "United_States_001282.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8988,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        45.05,
+        422.97,
+        207.1,
+        631.8
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0118-03",
+      "image": "United_States_001282.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.861,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        280.34,
+        425.43,
+        340.63,
+        639.49
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0118-04",
+      "image": "United_States_001282.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8573,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        348.11,
+        467.05,
+        486.94,
+        496.56
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0118-05",
+      "image": "United_States_001282.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8065,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        274.0,
+        418.52,
+        289.95,
+        455.5
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0119-01",
+      "image": "United_States_004337.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9731,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        135.89,
+        406.33,
+        193.42,
+        556.71
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0119-02",
+      "image": "United_States_004337.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8162,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        66.48,
+        437.17,
+        197.96,
+        627.79
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0120-01",
+      "image": "India_006681.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8744,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        9.35,
+        541.51,
+        249.97,
+        702.39
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0120-02",
+      "image": "India_006681.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8485,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        78.28,
+        548.03,
+        125.35,
+        578.69
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0121-01",
+      "image": "United_States_002088.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9197,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        271.85,
+        518.98,
+        295.94,
+        575.96
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0121-02",
+      "image": "United_States_002088.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8934,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        275.44,
+        516.44,
+        379.75,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0121-03",
+      "image": "United_States_002088.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8104,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        135.21,
+        513.25,
+        164.55,
+        539.12
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0122-01",
+      "image": "Norway_001541.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9093,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        2398.78,
+        1544.57,
+        2484.19,
+        1664.77
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0122-02",
+      "image": "Norway_001541.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8811,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1579.04,
+        1476.25,
+        1711.28,
+        1988.74
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0122-03",
+      "image": "Norway_001541.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8341,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1563.15,
+        1168.22,
+        1595.36,
+        1214.83
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0125-01",
+      "image": "Japan_008736.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8063,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        356.58,
+        428.2,
+        419.25,
+        490.36
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0126-01",
+      "image": "United_States_001320.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9475,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        6.91,
+        402.73,
+        143.28,
+        481.4
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0126-02",
+      "image": "United_States_001320.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9125,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        164.19,
+        368.45,
+        218.3,
+        486.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0126-03",
+      "image": "United_States_001320.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9085,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        367.1,
+        479.09,
+        410.24,
+        525.87
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0126-04",
+      "image": "United_States_001320.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9073,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        47.31,
+        375.84,
+        219.9,
+        632.44
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0127-01",
+      "image": "Japan_001050.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9754,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        65.31,
+        369.0,
+        560.32,
+        600.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0128-01",
+      "image": "Norway_002145.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9287,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        91.19,
+        1416.97,
+        725.07,
+        1493.88
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0129-01",
+      "image": "Norway_002520.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8205,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1361.88,
+        1683.56,
+        1479.43,
+        2020.86
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0131-01",
+      "image": "Japan_008380.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8986,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        142.99,
+        151.89,
+        304.89,
+        184.49
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0131-02",
+      "image": "Japan_008380.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8266,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        406.43,
+        107.03,
+        579.7,
+        403.41
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0135-01",
+      "image": "Japan_006700.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8573,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        24.55,
+        562.1,
+        54.69,
+        596.86
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0135-02",
+      "image": "Japan_006700.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.841,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        190.66,
+        433.14,
+        244.27,
+        491.93
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0135-03",
+      "image": "Japan_006700.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8227,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        248.1,
+        317.74,
+        281.61,
+        428.14
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0136-01",
+      "image": "Japan_004580.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8617,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        527.47,
+        481.13,
+        600.0,
+        502.61
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0142-01",
+      "image": "United_States_000312.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9602,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        309.98,
+        527.97,
+        395.41,
+        638.35
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0143-01",
+      "image": "Japan_004423.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9698,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        2.32,
+        362.29,
+        442.0,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0143-02",
+      "image": "Japan_004423.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9248,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        163.8,
+        359.96,
+        254.7,
+        444.05
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0143-03",
+      "image": "Japan_004423.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8685,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        343.42,
+        416.9,
+        458.37,
+        443.63
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0143-04",
+      "image": "Japan_004423.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8572,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        167.94,
+        370.03,
+        229.06,
+        425.12
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0143-05",
+      "image": "Japan_004423.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8428,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        100.95,
+        444.16,
+        223.93,
+        471.02
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0144-01",
+      "image": "United_States_003602.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.917,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        85.58,
+        462.88,
+        151.45,
+        586.5
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0144-02",
+      "image": "United_States_003602.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8466,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        353.76,
+        426.35,
+        542.95,
+        581.61
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0144-03",
+      "image": "United_States_003602.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8355,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        358.65,
+        427.18,
+        426.56,
+        489.16
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0146-01",
+      "image": "China_MotorBike_001128.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8816,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        207.5,
+        0.76,
+        258.84,
+        512.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0146-02",
+      "image": "China_MotorBike_001128.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8684,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        0.0,
+        29.93,
+        235.43,
+        51.98
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0146-03",
+      "image": "China_MotorBike_001128.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8267,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        208.68,
+        3.99,
+        231.67,
+        278.27
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0148-01",
+      "image": "India_000144.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.8482,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        395.87,
+        585.5,
+        419.17,
+        606.12
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0150-01",
+      "image": "Norway_004130.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9608,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        490.19,
+        1263.89,
+        1148.96,
+        1907.55
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0150-02",
+      "image": "Norway_004130.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.909,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        132.42,
+        1537.17,
+        863.3,
+        1630.61
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0152-01",
+      "image": "Japan_001763.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9863,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        152.3,
+        349.35,
+        533.41,
+        593.7
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0152-02",
+      "image": "Japan_001763.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9173,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        172.8,
+        344.74,
+        184.71,
+        368.19
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0152-03",
+      "image": "Japan_001763.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8997,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        294.62,
+        358.81,
+        426.25,
+        385.77
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0152-04",
+      "image": "Japan_001763.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8029,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        9.86,
+        375.21,
+        182.15,
+        410.03
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0155-01",
+      "image": "United_States_002192.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9039,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        285.48,
+        465.02,
+        335.34,
+        638.8
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0155-02",
+      "image": "United_States_002192.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8317,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        257.94,
+        389.36,
+        547.45,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0156-01",
+      "image": "Japan_005969.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9936,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        258.97,
+        357.75,
+        587.66,
+        598.87
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0156-02",
+      "image": "Japan_005969.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9127,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        305.35,
+        387.12,
+        363.58,
+        445.3
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0156-03",
+      "image": "Japan_005969.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8818,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        98.18,
+        428.12,
+        271.64,
+        458.43
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0156-04",
+      "image": "Japan_005969.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8462,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        120.47,
+        500.04,
+        241.6,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0159-01",
+      "image": "India_006034.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9694,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        495.39,
+        477.76,
+        642.02,
+        702.83
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0160-01",
+      "image": "Japan_003053.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9446,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        51.11,
+        411.14,
+        600.0,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0161-01",
+      "image": "Japan_001878.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9767,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        134.82,
+        390.15,
+        276.53,
+        600.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0161-02",
+      "image": "Japan_001878.jpg",
+      "frame": null,
+      "type": "Pothole",
+      "code": "D40",
+      "confidence": 0.9712,
+      "severity": "High",
+      "location": null,
+      "bbox_xyxy": [
+        507.02,
+        522.98,
+        536.46,
+        549.09
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0161-03",
+      "image": "Japan_001878.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9351,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        48.62,
+        372.68,
+        542.76,
+        599.53
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0161-04",
+      "image": "Japan_001878.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8583,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        370.22,
+        445.68,
+        445.64,
+        580.15
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0162-01",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9027,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        142.55,
+        443.91,
+        220.02,
+        509.44
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0162-02",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8885,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        311.64,
+        399.04,
+        518.11,
+        632.98
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0162-03",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8604,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        318.66,
+        420.21,
+        389.13,
+        491.25
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0162-04",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8587,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        305.06,
+        411.18,
+        332.32,
+        460.36
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0162-05",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.82,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        447.18,
+        538.74,
+        470.53,
+        617.96
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0162-06",
+      "image": "United_States_004594.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8055,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        440.95,
+        493.84,
+        596.55,
+        529.77
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-01",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9494,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        197.91,
+        441.04,
+        312.74,
+        639.99
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-02",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9484,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        371.32,
+        454.69,
+        432.38,
+        616.42
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0163-03",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9365,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        449.31,
+        497.66,
+        519.84,
+        639.92
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-04",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.906,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        284.81,
+        459.33,
+        308.64,
+        503.23
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-05",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8787,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        490.15,
+        432.22,
+        539.68,
+        498.58
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-06",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8578,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        444.82,
+        510.79,
+        489.72,
+        577.41
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0163-07",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8561,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        94.08,
+        500.01,
+        230.59,
+        530.72
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0163-08",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8432,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        206.97,
+        590.65,
+        236.89,
+        636.1
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-09",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.833,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        401.76,
+        563.68,
+        448.5,
+        640.0
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0163-10",
+      "image": "United_States_003101.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8166,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        252.67,
+        423.83,
+        310.72,
+        579.84
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0166-01",
+      "image": "United_States_001133.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9004,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        162.73,
+        430.97,
+        176.96,
+        459.38
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0166-02",
+      "image": "United_States_001133.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8433,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        0.0,
+        499.24,
+        142.08,
+        531.44
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0167-01",
+      "image": "Japan_010598.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.9602,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        89.66,
+        458.09,
+        403.59,
+        493.43
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0167-02",
+      "image": "Japan_010598.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.895,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        156.01,
+        370.9,
+        321.1,
+        392.74
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0169-01",
+      "image": "Japan_000600.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8318,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        7.55,
+        550.93,
+        165.44,
+        571.66
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0169-02",
+      "image": "Japan_000600.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8087,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        11.63,
+        549.59,
+        328.98,
+        576.06
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0170-01",
+      "image": "Norway_003798.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.934,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1550.0,
+        1208.89,
+        1919.27,
+        2001.22
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0170-02",
+      "image": "Norway_003798.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8617,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1550.24,
+        1161.61,
+        1697.57,
+        1576.6
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0172-01",
+      "image": "Czech_000529.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8932,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        153.55,
+        434.01,
+        224.85,
+        451.44
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0172-02",
+      "image": "Czech_000529.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8541,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        194.37,
+        404.05,
+        252.73,
+        418.39
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0173-01",
+      "image": "Norway_007780.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9599,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1137.69,
+        1251.04,
+        1581.01,
+        2041.0
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0173-02",
+      "image": "Norway_007780.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9445,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        1432.34,
+        1194.71,
+        1520.66,
+        1581.64
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0175-01",
+      "image": "Czech_003169.jpg",
+      "frame": null,
+      "type": "Transverse crack",
+      "code": "D10",
+      "confidence": 0.8328,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        0.0,
+        467.25,
+        215.26,
+        492.33
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0176-01",
+      "image": "India_000367.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9094,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        264.67,
+        495.47,
+        297.25,
+        575.4
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0176-02",
+      "image": "India_000367.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8982,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        329.56,
+        456.87,
+        351.05,
+        565.45
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0176-03",
+      "image": "India_000367.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8747,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        234.91,
+        586.52,
+        275.19,
+        646.2
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0176-04",
+      "image": "India_000367.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8117,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        361.51,
+        485.73,
+        693.43,
+        710.06
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0177-01",
+      "image": "United_States_002224.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9133,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        106.59,
+        438.13,
+        157.19,
+        588.9
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0179-01",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9509,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        258.09,
+        418.96,
+        283.6,
+        497.95
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0179-02",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9346,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        228.62,
+        342.57,
+        249.15,
+        417.64
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0179-03",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.9319,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        140.69,
+        381.35,
+        566.49,
+        594.21
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0179-04",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9204,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        316.39,
+        391.43,
+        364.55,
+        470.28
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0179-05",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.9197,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        518.16,
+        411.71,
+        600.0,
+        470.73
+      ],
+      "match_status": "true_positive"
+    },
+    {
+      "id": "T0179-06",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8701,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        308.06,
+        353.99,
+        357.35,
+        400.23
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0179-07",
+      "image": "Japan_003943.jpg",
+      "frame": null,
+      "type": "Longitudinal crack",
+      "code": "D00",
+      "confidence": 0.8099,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        327.04,
+        481.11,
+        365.36,
+        592.08
+      ],
+      "match_status": "false_positive"
+    },
+    {
+      "id": "T0180-01",
+      "image": "Czech_002896.jpg",
+      "frame": null,
+      "type": "Alligator crack",
+      "code": "D20",
+      "confidence": 0.8061,
+      "severity": "Medium",
+      "location": null,
+      "bbox_xyxy": [
+        235.63,
+        410.99,
+        314.61,
+        519.7
+      ],
+      "match_status": "false_positive"
+    }
+  ],
+  "benchmark": {
+    "status": "measured Kaggle preprocessing benchmark",
+    "gpu": "Tesla T4",
+    "visible_gpus": 2,
+    "batch_size": 8,
+    "image_shape_hwc": [
+      512,
+      512,
+      3
+    ],
+    "input_bytes": 6291456,
+    "precision": "float32 normalized output",
+    "warmup_runs": 5,
+    "repeats": 25,
+    "custom_cuda_max_abs_error": 5.960464477539063e-08,
+    "measurements": {
+      "cpu_numpy": {
+        "median_ms": 5.494392999935371,
+        "p90_ms": 5.828429000212054,
+        "images_per_second": 1456.029810771472
+      },
+      "pytorch_gpu_including_h2d": {
+        "median_ms": 2.3937619998832815,
+        "p90_ms": 2.443437999681919,
+        "images_per_second": 3342.0197999592588
+      },
+      "custom_cuda_including_h2d": {
+        "median_ms": 1.4667820005342946,
+        "p90_ms": 1.5184670004600775,
+        "images_per_second": 5454.116560665385
+      }
+    },
+    "method": "Same uint8 NHWC batch. GPU timings include host-to-device transfer and device synchronization; output remains on-device, so device-to-host transfer is excluded. CPU performs float32 conversion, NCHW layout conversion, and normalization.",
+    "interpretation": "Preprocessing-only measurements; these do not establish end-to-end detector latency or speedup."
+  },
+  "benchmark_file": "preprocess_benchmark.json"
+}

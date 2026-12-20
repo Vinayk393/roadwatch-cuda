@@ -132,7 +132,7 @@ a {
   color:#66625c
 }
 .frame-stage {
-  height:288px;
+  height:350px;
   background:#272824;
   color:#f4f2ed;
   display:flex;
@@ -204,6 +204,66 @@ a {
   line-height:1.5;
   color:#b2b0a8;
   margin:0
+}
+.frame-upload {
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #67675f;
+  padding:8px 10px;
+  color:#f4f2ed;
+  font-size:10px;
+  cursor:pointer
+}
+.frame-upload input {
+  display:none
+}
+.example-frame {
+  flex:1;
+  min-height:0;
+  width:100%;
+  object-fit:contain;
+  background:#20211e
+}
+.frame-controls {
+  min-height:38px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:5px 9px;
+  border-top:1px solid #454640
+}
+.frame-controls select {
+  max-width:52%;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #55564f;
+  background:#292a26;
+  color:#d6d3cb;
+  padding:6px;
+  font-size:9px
+}
+.view-switch {
+  display:flex;
+  flex:none;
+  gap:2px;
+  padding:2px;
+  border:1px solid #55564f;
+  background:#292a26
+}
+.view-switch button {
+  border:0;
+  background:transparent;
+  color:#c2bfb7;
+  padding:6px 7px;
+  font-size:9px;
+  cursor:pointer
+}
+.view-switch button.selected {
+  background:#e8e4dc;
+  color:#24231f
 }
 .segmented {
   display:flex;
@@ -458,7 +518,7 @@ a {
 .baseline-card {
   background:#ebe8e0
 }
-.pending-card {
+.improved-card {
   background:transparent
 }
 .run-label {
@@ -508,6 +568,25 @@ a {
   font:8px var(--mono);
   letter-spacing:.035em;
   color:#77736d
+}
+.class-ap-list {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  border-top:1px solid #d3d0c8;
+  padding-top:9px;
+  margin-top:auto
+}
+.class-ap-list span {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  font:9px var(--mono);
+  color:#77736d
+}
+.class-ap-list b {
+  font-size:8px;
+  color:var(--ink)
 }
 .unavailable {
   margin-top:auto;
@@ -659,7 +738,7 @@ a {
 }
 .record {
   display:grid;
-  grid-template-columns:.8fr 1fr 1.2fr 1.1fr 1fr 1fr;
+  grid-template-columns:.8fr 1fr 1.1fr 1fr 1fr .9fr 1fr;
   gap:12px;
   padding:12px 0;
   border-bottom:1px solid var(--line);
@@ -672,6 +751,17 @@ a {
 }
 .record-id {
   font:9px var(--mono)
+}
+.match-status {
+  color:#77736d;
+  text-transform:uppercase;
+  font:8px var(--mono)
+}
+.match-status.true_positive {
+  color:#60784c
+}
+.match-status.false_positive {
+  color:var(--orange)
 }
 .no-records {
   min-height:80px;
@@ -780,7 +870,7 @@ a {
   }
   .frame-stage {
     margin-top:28px;
-    height:267px
+    height:335px
   }
   .hero-metrics {
     margin-top:12px
@@ -868,6 +958,9 @@ a {
   .record {
     grid-template-columns:1fr 1fr;
     gap:7px
+  }
+  .class-ap-list {
+    grid-template-columns:repeat(2,1fr)
   }
   .page-footer {
     align-items:flex-start;

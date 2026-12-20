@@ -15,21 +15,21 @@
   "custom_cuda_max_abs_error": 5.960464477539063e-08,
   "measurements": {
     "cpu_numpy": {
-      "median_ms": 5.059840000058102,
-      "p90_ms": 5.350494200001776,
-      "images_per_second": 1581.0776625165163
+      "median_ms": 5.494392999935371,
+      "p90_ms": 5.828429000212054,
+      "images_per_second": 1456.029810771472
     },
     "pytorch_gpu_including_h2d": {
-      "median_ms": 1.7843680000169115,
-      "p90_ms": 1.841863799972998,
-      "images_per_second": 4483.380109988
+      "median_ms": 2.3937619998832815,
+      "p90_ms": 2.443437999681919,
+      "images_per_second": 3342.0197999592588
     },
     "custom_cuda_including_h2d": {
-      "median_ms": 1.341814999932467,
-      "p90_ms": 1.3764862000698486,
-      "images_per_second": 5962.0737586
+      "median_ms": 1.4667820005342946,
+      "p90_ms": 1.5184670004600775,
+      "images_per_second": 5454.116560665385
     }
   },
-  "method": "Same uint8 NHWC batch. Each GPU path transfers input host-to-device and synchronizes before timer stop; output remains on device, so device-to-host transfer is excluded. CPU path performs float32 conversion, NCHW layout conversion, and normalization.",
-  "interpretation": "Custom kernel measured lower latency than PyTorch GPU for this preprocessing-only configuration. This is not an end-to-end inference speedup claim."
+  "method": "Same uint8 NHWC batch. GPU timings include host-to-device transfer and device synchronization; output remains on-device, so device-to-host transfer is excluded. CPU performs float32 conversion, NCHW layout conversion, and normalization.",
+  "interpretation": "Preprocessing-only measurements; these do not establish end-to-end detector latency or speedup."
 }

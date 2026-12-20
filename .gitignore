@@ -16,5 +16,7 @@ __pycache__/
 results/*
 !results/.gitkeep
 !results/kaggle_run_summary.json
+!results/roadwatch_report.json
+!results/run_metadata.json
 
 !results/preprocess_benchmark.json
