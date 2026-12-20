@@ -24,7 +24,7 @@ Per-class test AP@0.50 for the validation-selected checkpoint:
 
 `F1` is calculated from the recorded test precision and recall; it was not separately emitted by Kaggle. AP is computed with class-aware matching at IoU 0.50 and a precision envelope. No mAP@0.50:0.95 is reported.
 
-The full report has 265 individual predictions and six example triplets (raw, ground truth, prediction), including missed-ground-truth and false-positive cases. The JSON report is [`results/roadwatch_report.json`](results/roadwatch_report.json); seed, split, checkpoint and threshold details are in [`results/run_metadata.json`](results/run_metadata.json). The JPGs remain in the Kaggle output bundle rather than Git, in keeping with the project rule against committing dataset images. Extract the bundle you downloaded from Kaggle and use **Add example JPGs** in the dashboard to view them locally in your browser.
+The full report has 265 individual predictions and six example triplets (raw, ground truth, prediction), including missed-ground-truth and false-positive cases. Four resized triplets are hosted with attribution in `web/public/examples/`; two more remain in the Kaggle bundle. The JSON report is [`results/roadwatch_report.json`](results/roadwatch_report.json); seed, split, checkpoint and threshold details are in [`results/run_metadata.json`](results/run_metadata.json). The report includes eight epoch loss and validation mAP values, which the dashboard plots. It does not include per-threshold precision-recall points, so the dashboard does not draw a PR curve.
 
 ## CUDA preprocessing benchmark
 
@@ -58,7 +58,7 @@ npm install
 npm run dev
 ```
 
-The public page loads the bundled baseline, full run report, and benchmark JSON. Four resized held-out examples are included under `web/public/examples/` in raw, ground-truth, and prediction views, so the hero viewer works on first visit. Their source, creators, and CC BY-SA 4.0 attribution are listed in [`web/public/examples/ATTRIBUTION.md`](web/public/examples/ATTRIBUTION.md). Two additional triplets remain in the Kaggle report bundle. Optional local JPG overrides stay in the browser session. The report viewer also accepts JSON uploads and has no live inference. Severity is a review-priority heuristic, not an engineering safety determination. GPS is shown only if the report contains it.
+The public page loads the bundled baseline, full run report, and benchmark JSON. Four resized held-out examples are included under `web/public/examples/` in raw, ground-truth, and prediction views, so the hero viewer works on first visit. Their source, creators, and CC BY-SA 4.0 attribution are listed in [`web/public/examples/ATTRIBUTION.md`](web/public/examples/ATTRIBUTION.md). Two additional triplets remain in the Kaggle report bundle. Optional local JPG overrides stay in the browser session; unmatched names show the expected filenames. The report viewer supports text search, result status, and class filters. The visual style uses cool concrete gray, highway sign blue, and Space Grotesk headings. The viewer has no live inference. Severity is a review-priority heuristic, not an engineering safety determination. GPS is shown only if the report contains it.
 
 Vercel hosts static assets only; Kaggle runs the GPU work. The production demo is [roadwatch-cuda.vercel.app](https://roadwatch-cuda.vercel.app/). A local Vite build could not be run in this environment because npm is absent; Vercel builds on pushes to `main`.
 
