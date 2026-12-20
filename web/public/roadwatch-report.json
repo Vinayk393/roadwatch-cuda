@@ -236,7 +236,12 @@
       "ground_truth": "example_01_ground_truth.jpg",
       "prediction": "example_01_prediction.jpg",
       "false_positive_count": 0,
-      "missed_ground_truth_count": 1
+      "missed_ground_truth_count": 1,
+      "web_assets": {
+        "raw": "/examples/example_01_raw.jpg",
+        "ground_truth": "/examples/example_01_ground_truth.jpg",
+        "prediction": "/examples/example_01_prediction.jpg"
+      }
     },
     {
       "id": "example_02",
@@ -246,7 +251,12 @@
       "ground_truth": "example_02_ground_truth.jpg",
       "prediction": "example_02_prediction.jpg",
       "false_positive_count": 2,
-      "missed_ground_truth_count": 2
+      "missed_ground_truth_count": 2,
+      "web_assets": {
+        "raw": "/examples/example_02_raw.jpg",
+        "ground_truth": "/examples/example_02_ground_truth.jpg",
+        "prediction": "/examples/example_02_prediction.jpg"
+      }
     },
     {
       "id": "example_03",
@@ -256,7 +266,12 @@
       "ground_truth": "example_03_ground_truth.jpg",
       "prediction": "example_03_prediction.jpg",
       "false_positive_count": 0,
-      "missed_ground_truth_count": 0
+      "missed_ground_truth_count": 0,
+      "web_assets": {
+        "raw": "/examples/example_03_raw.jpg",
+        "ground_truth": "/examples/example_03_ground_truth.jpg",
+        "prediction": "/examples/example_03_prediction.jpg"
+      }
     },
     {
       "id": "example_04",
@@ -266,7 +281,12 @@
       "ground_truth": "example_04_ground_truth.jpg",
       "prediction": "example_04_prediction.jpg",
       "false_positive_count": 0,
-      "missed_ground_truth_count": 0
+      "missed_ground_truth_count": 0,
+      "web_assets": {
+        "raw": "/examples/example_04_raw.jpg",
+        "ground_truth": "/examples/example_04_ground_truth.jpg",
+        "prediction": "/examples/example_04_prediction.jpg"
+      }
     },
     {
       "id": "example_05",

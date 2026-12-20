@@ -58,7 +58,7 @@ npm install
 npm run dev
 ```
 
-The public page loads the bundled baseline, full run report, and benchmark JSON. The six example images are not deployed as static assets. Extract them from the Kaggle ZIP and use **Add example JPGs** to view raw, ground-truth, and prediction layers locally; these files stay in the browser session. The report viewer also accepts JSON uploads and has no live inference. Severity is a review-priority heuristic, not an engineering safety determination. GPS is shown only if the report contains it.
+The public page loads the bundled baseline, full run report, and benchmark JSON. Four resized held-out examples are included under `web/public/examples/` in raw, ground-truth, and prediction views, so the hero viewer works on first visit. Their source, creators, and CC BY-SA 4.0 attribution are listed in [`web/public/examples/ATTRIBUTION.md`](web/public/examples/ATTRIBUTION.md). Two additional triplets remain in the Kaggle report bundle. Optional local JPG overrides stay in the browser session. The report viewer also accepts JSON uploads and has no live inference. Severity is a review-priority heuristic, not an engineering safety determination. GPS is shown only if the report contains it.
 
 Vercel hosts static assets only; Kaggle runs the GPU work. The production demo is [roadwatch-cuda.vercel.app](https://roadwatch-cuda.vercel.app/). A local Vite build could not be run in this environment because npm is absent; Vercel builds on pushes to `main`.
 
