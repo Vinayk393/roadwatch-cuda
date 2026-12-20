@@ -15,6 +15,26 @@ function dateLabel(value) {
   return year && month && day ? new Date(year, month - 1, day).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : value;
 }
 
+function sparklineCoordinates(entries, field) {
+  const values = entries.map(entry => Number(entry[field])).filter(Number.isFinite);
+  if (values.length < 2) return [];
+  const low = Math.min(...values), high = Math.max(...values), span = high - low || 1;
+  return entries.map((entry, index) => {
+    const value = Number(entry[field]);
+    const x = 4 + index * 92 / (entries.length - 1);
+    const y = 36 - ((value - low) / span) * 28;
+    return [x, y];
+  });
+}
+
+function HistoryChart({ entries, field, label }) {
+  const values = entries.map(entry => Number(entry[field])).filter(Number.isFinite);
+  const points = sparklineCoordinates(entries, field);
+  const latest = values.at(-1);
+  const peak = field === 'validation_map50' && values.length ? Math.max(...values) : null;
+  return <div className="history-chart"><div><span>{label}</span><b>{latest != null ? (field === 'mean_training_loss' ? latest.toFixed(3) : `${(latest * 100).toFixed(1)}%`) : 'Unavailable'}</b></div>{points.length>1?<svg viewBox="0 0 100 42" role="img" aria-label={`${label} across ${entries.length} epochs`} preserveAspectRatio="none"><polyline points={points.map(point=>point.join(',')).join(' ')}/>{points.map(([cx,cy],index)=><circle key={entries[index].epoch} cx={cx} cy={cy} r="1.5"/>)}</svg>:<p>No recorded history values in this report.</p>}<small>{field==='mean_training_loss'?'Epoch 1 → 8 · training split':`Epoch 1 → 8 · peak ${peak != null ? `${(peak*100).toFixed(1)}%` : 'unavailable'}`}</small></div>;
+}
+
 function App() {
   const [baselineReport, setBaselineReport] = useState(null);
   const [report, setReport] = useState(null);
@@ -54,6 +74,7 @@ function App() {
   const improvedF1 = improvedMetrics?.precision && improvedMetrics?.recall
     ? 2 * improvedMetrics.precision * improvedMetrics.recall / (improvedMetrics.precision + improvedMetrics.recall) : null;
   const examples = improvedReport?.examples || [];
+  const trainingHistory = improvedReport?.summary?.training_history || [];
   const activeExample = examples.find(example => example.id === activeExampleId) || examples[0];
   const activeImageName = activeExample?.[viewerLayer];
   const activeImageUrl = activeImageName ? (exampleImages[activeImageName] || activeExample?.web_assets?.[viewerLayer]) : null;
@@ -120,6 +141,7 @@ function App() {
     </section>
 
     <section className="section model-section" id="iteration"><div className="section-heading"><div><p className="kicker">02 / MODEL ITERATION</p><h2>A stronger run, still a prototype.</h2></div><p>The same seeded 70 / 15 / 15 image split. The improved checkpoint and confidence threshold were selected with validation data; the held-out test set was evaluated once.</p></div><div className="run-compare"><article className="run-card baseline-card"><div className="run-label"><span>RUN 01 · BASELINE</span><span>HELD-OUT TEST</span></div><h3>{baselineReport.summary?.model?.split(' · ')[0] || 'Baseline model'}</h3><p>{baselineReport.summary?.train_images ?? '—'} train · {baselineReport.summary?.validation_images ?? '—'} validation · {baselineMetrics?.images ?? '—'} test images<br/>{baselineReport.summary?.epochs ?? '—'} epoch · {baselineReport.summary?.training_steps ?? '—'} steps · {baselineReport.summary?.gpu || 'GPU not reported'}</p><div className="metric-pair"><div><span>PRECISION</span><b>{baselineMetrics?.precision != null ? `${(baselineMetrics.precision*100).toFixed(2)}%` : '—'}</b></div><div><span>RECALL</span><b>{baselineMetrics?.recall != null ? `${(baselineMetrics.recall*100).toFixed(2)}%` : '—'}</b></div><div><span>F1</span><b>{f1 ? `${(f1*100).toFixed(1)}%` : '—'}</b></div></div><div className="run-foot">CONFIDENCE {baselineMetrics?.confidence_threshold ?? '—'} <span>IoU {baselineMetrics?.iou_threshold?.toFixed(2) ?? '—'}</span></div></article><article className="run-card improved-card"><div className="run-label"><span>RUN 02 · VALIDATION-SELECTED</span><span>HELD-OUT TEST</span></div><h3>{improvedReport.summary?.model || 'Improved run'}</h3><p>{improvedReport.summary?.train_images ?? '—'} train · {improvedReport.summary?.validation_images ?? '—'} validation · {improvedMetrics?.images ?? '—'} test images<br/>{improvedReport.summary?.epochs ?? '—'} epochs completed · best checkpoint epoch {improvedReport.summary?.selected_checkpoint_epoch ?? '—'} · {improvedReport.summary?.gpu || 'GPU not reported'}</p><div className="metric-pair"><div><span>PRECISION</span><b>{improvedMetrics?.precision != null ? `${(improvedMetrics.precision*100).toFixed(2)}%` : '—'}</b></div><div><span>RECALL</span><b>{improvedMetrics?.recall != null ? `${(improvedMetrics.recall*100).toFixed(2)}%` : '—'}</b></div><div><span>mAP@0.5</span><b>{improvedMetrics?.map50 != null ? `${(improvedMetrics.map50*100).toFixed(1)}%` : '—'}</b></div></div><div className="class-ap-list">{Object.entries(improvedMetrics?.per_class || {}).map(([code, metric])=><span key={code}><b>{code}</b> {(metric.ap50*100).toFixed(1)}% AP</span>)}</div><div className="run-foot">CONFIDENCE {improvedMetrics?.confidence_threshold?.toFixed(2) ?? '—'} <span>IoU {improvedMetrics?.iou_threshold?.toFixed(2) ?? '—'} · F1 {improvedF1 ? `${(improvedF1*100).toFixed(1)}%` : '—'}</span></div></article></div>
+      <div className="training-history"><div className="history-heading"><p className="kicker">TRAINING HISTORY · RUN 02</p><h3>Validation guided the checkpoint.</h3><p>{trainingHistory.length} recorded epochs; best validation mAP@0.50 at epoch {improvedReport.summary?.selected_checkpoint_epoch ?? '—'}. The test split was not used for selection. Per-threshold precision-recall coordinates are absent from this report, so no PR curve is drawn.</p></div><div className="history-charts"><HistoryChart entries={trainingHistory} field="mean_training_loss" label="Training loss"/><HistoryChart entries={trainingHistory} field="validation_map50" label="Validation mAP@0.50"/></div></div>
       <div className="failures"><div className="failure-heading"><p className="kicker">ERROR ANALYSIS</p><h3>Review the exported frame triplets.</h3></div><p>Four resized held-out examples are hosted above with raw, ground-truth, and prediction views. Two more are included in the downloadable report bundle.</p><a href="#top" className="text-link">Open example viewer <ArrowDown size={14}/></a></div>
     </section>
 
